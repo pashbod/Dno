@@ -129,3 +129,13 @@ test('гра відкривається без інтернету', async ({ pag
   await page.waitForFunction(() => (document.querySelector('#load') as HTMLElement).hidden);
   expect(await page.evaluate(() => typeof (window as any).__dno)).toBe('object');
 });
+
+test('кнопка «Назад» в Android: закриває щоденник, вертає до вибою, потім пропонує вийти', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForFunction(() => !!(window as any).__dno);
+  const r = await page.evaluate(() => { const D = (window as any).__dno; D.flight = null; D.go('town'); D.book('set'); const o: any[] = [];
+    D.goBack(); o.push(document.querySelector<HTMLElement>('#sheet')!.hidden, document.querySelector('#toTown')!.classList.contains('on'));
+    D.goBack(); o.push(document.querySelector('#toDig')!.classList.contains('on'));
+    D.goBack(); o.push(document.querySelector('#toast')!.textContent); return o; });
+  expect(r).toEqual([true, true, true, 'Ще раз «Назад», щоб вийти']);
+});

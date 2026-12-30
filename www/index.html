@@ -47,6 +47,6 @@
 <script src="js/sound.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/main.js"></script>
-<script>if(/\.github\.io$|^localhost$/.test(location.hostname)&&"serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+<script>if(!window.Capacitor&&/\.github\.io$|^localhost$/.test(location.hostname)&&"serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
 </body>
 </html>

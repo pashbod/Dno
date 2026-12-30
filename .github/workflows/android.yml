@@ -1,0 +1,41 @@
+name: Android
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - run: npx cap sync android
+      - run: chmod +x gradlew && ./gradlew assembleDebug
+        working-directory: android
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk Dno.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Dno
+          path: Dno.apk
+      - name: Покласти APK у Releases
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(node -p "require('./package.json').version")
+          TAG="v$V-${{ github.run_number }}"
+          gh release create "$TAG" Dno.apk --target "$GITHUB_SHA" --latest --title "Дно $V (збірка ${{ github.run_number }})" --notes "Тестова збірка для Android. Завантаж Dno.apk і відкрий на телефоні."

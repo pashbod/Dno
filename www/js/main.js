@@ -72,3 +72,8 @@ function frame(t){requestAnimationFrame(frame);if(window.__stop)return;const qui
 $('hint').hidden=!!G.seen.hold;set($('hint'),tr('hold'));labels();size();go('dig');cam=digY();
 Promise.race([Promise.all([HEAD(),HAND()].map(f=>document.fonts.load('40px '+f,tr('name')+' 0123'))),new Promise(r=>setTimeout(r,2500))]).catch(()=>0).then(()=>{size();dock(1);hud();artOf(worldAt(G.d));if(G.t>0)back();else if(!G.seen.intro){G.seen.intro=1;descend(0,0,5.6)}draw(.016);$('load').hidden=true;requestAnimationFrame(frame)});
 window.__dno={get G(){return G},V,tick,draw,go,back,size,DIR,set cam(v){cam=v;camGoal=null},get cam(){return cam},get flight(){return flight},set flight(v){flight=v;if(!v){shownD=null;$('box').classList.remove('intro')}},set G(v){G=v},UP,T,TALK,GUARD,canSee,buy,QUEST,ended,TUNE,size,purchase,WN,digY,faceY,townH,findCard,gateCard,endCard,riseCard,book,closeCard,dock,hud,FINDS,GATES,offline,step,newGame,E:{cost,speedAt,oreAt,power,rise,buy,atGate,startQuest,capHours}};
+
+/* ---- лише в Android: кнопка «Назад» ---- */
+let leaving=0;const native=window.Capacitor?.Plugins?.App;
+function goBack(){if(!$('sheet').hidden)return void($('sheet').hidden=true);if(cardOn||flight)return;if(zone!=='dig')return go('dig');if(Date.now()-leaving<2000){keep();return native?.exitApp()}leaving=Date.now();toast(tr('back2'),1900)}
+native?.addListener('backButton',goBack);window.__dno.goBack=goBack;

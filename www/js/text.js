@@ -42,7 +42,7 @@ const TALK={uk:[
  ['The floor is warm. Too warm.','The bell. Again. You heard it?','The lava smells of apples. Odd.','A bit more and we hit the bottom. I said that yesterday too.']]};
 
 const T={
-uk:{name:'Дно',w0:'Джунглі',w1:'Піски',w2:'Лід',w3:'Вулкан',m:'м',min:'хв',h:'год',s:'с',lv:'рів. {n}',build:'Збудувати',max:'найвищий',
+uk:{name:'Дно',back2:'Ще раз «Назад», щоб вийти',w0:'Джунглі',w1:'Піски',w2:'Лід',w3:'Вулкан',m:'м',min:'хв',h:'год',s:'с',lv:'рів. {n}',build:'Збудувати',max:'найвищий',
  pick:'Кайла',crew:'Бригада',forge:'Кузня',lift:'Підйомник',food:'Їдальня',lamp:'Ліхтарня',museum:'Музей',
  pickI:'сильніший удар',crewI:'ще один копач',forgeI:'+15% до сили',liftI:'+12% руди',foodI:'+1 год без тебе',lampI:'самоцвіти в породі',museumI:'сила за знахідки',
  joins:'{n} тепер у бригаді',perMin:'{n} за хв',hold:'Тримай палець на породі, щоб копати швидше',best:'Найвигідніше: {n}',wait:'ще {t}',
@@ -54,7 +54,7 @@ uk:{name:'Дно',w0:'Джунглі',w1:'Піски',w2:'Лід',w3:'Вулка
  end:'Ворота п’ятого світу',endT:'Стукіт уже зовсім поруч. Три удари, пауза, три удари. Проба закінчується тут.',endQ:'Як гадаєш, що на дні?',endGo:'Лишитися в шахті',
  music:'Музика',sfx:'Звуки',buzz:'Вібрація',calm:'Менше руху',lang:'Мова',reset:'Почати гру спочатку',resetQ:'Точно стерти все? Натисни ще раз',test:'Для перевірки',t8:'Минуло 8 годин',t10:'Руда ×10',
  surf:'Поверхня',town:'Містечко',dig:'Вибій',l0:'Полотняний',l1:'Морський',l2:'Нічний',l3:'Святковий',wear:'Вдягнути',worn:'Вдягнуто',gems:'самоцвіти',locked:'Відкриється на {n} м',tapStart:'Торкнись землі',sum:'Нові знахідки: {n}',glint:'Самоцвіт!',glintO:'+{n} руди'},
-en:{name:'The Bottom',w0:'Jungle',w1:'Sands',w2:'Ice',w3:'Volcano',m:'m',min:'min',h:'h',s:'s',lv:'lv {n}',build:'Build',max:'top level',
+en:{name:'The Bottom',back2:'Press back again to exit',w0:'Jungle',w1:'Sands',w2:'Ice',w3:'Volcano',m:'m',min:'min',h:'h',s:'s',lv:'lv {n}',build:'Build',max:'top level',
  pick:'Picks',crew:'Crew',forge:'Forge',lift:'Hoist',food:'Canteen',lamp:'Lantern shop',museum:'Museum',
  pickI:'a stronger swing',crewI:'one more digger',forgeI:'+15% power',liftI:'+12% ore',foodI:'+1 h while away',lampI:'gems in the rock',museumI:'power from finds',
  joins:'{n} joins the crew',perMin:'{n} per min',hold:'Hold your finger on the rock to dig faster',best:'Best value: {n}',wait:'{t} to go',
