@@ -1,0 +1,8 @@
+{
+  "name": "dno",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Дно: спокійна idle-гра про шахту, на дні якої щось є",
+  "scripts": { "start": "http-server www -p 5180 -c-1 -o", "test": "node sim.js && playwright test" },
+  "devDependencies": { "@playwright/test": "1.63.0", "http-server": "^14.1.1", "typescript": "^7.1.2" }
+}

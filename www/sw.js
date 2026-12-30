@@ -1,0 +1,6 @@
+// Гра без інтернету: спершу свіжа версія з мережі, а без мережі остання збережена
+const CACHE='dno',FILES=["./", "js/art.js", "js/base.js", "js/econ.js", "js/figures.js", "js/idol.js", "js/main.js", "js/props.js", "js/reliefs.js", "js/scene.js", "js/sound.js", "js/text.js", "js/ui.js", "js/worlds.js", "fonts/neucha-cyrillic-400-normal.woff2", "fonts/neucha-latin-400-normal.woff2", "fonts/patrick-hand-latin-400-normal.woff2", "fonts/patrick-hand-latin-ext-400-normal.woff2", "fonts/ruslan-display-cyrillic-400-normal.woff2", "fonts/ruslan-display-latin-400-normal.woff2", "fonts/skranji-latin-400-normal.woff2", "style.css", "app.webmanifest", "icon-192.png", "icon-512.png"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||!q.url.startsWith(self.registration.scope))return;
+  e.respondWith(fetch(q,{cache:'no-cache'}).then(r=>{if(r.ok){const k=r.clone();e.waitUntil(caches.open(CACHE).then(c=>c.put(q,k)))}return r}).catch(()=>caches.match(q,{ignoreSearch:true}).then(r=>r||Response.error())))});

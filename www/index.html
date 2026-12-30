@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Дно</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0a0610">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="box">
+<canvas id="c" aria-label="Шахта"></canvas>
+<div id="top">
+ <div id="orebox"><b id="ore">0</b><small id="rate"></small></div>
+ <div id="mid"><b id="depth">0</b><small id="world"></small><span class="track"><i id="prog"></i></span><small id="next"></small></div>
+ <div id="gembox"><b id="gem">0</b></div>
+</div>
+
+<p id="toast" role="status"></p>
+<div id="vein" hidden><p id="vask"></p><button id="deep"></button><button id="rich"></button></div>
+<p id="hint"></p>
+<div id="dock"><div id="up"></div>
+<nav id="side">
+ <button id="toSurf"><svg viewBox="0 0 32 32"><circle cx="16" cy="13" r="5"/><path d="M16 3v2M6 13H4m24 0h-2M9 6l1.500 1.500M23 6l-1.500 1.500M3 24h26"/></svg><span></span></button>
+ <button id="toTown"><svg viewBox="0 0 32 32"><path d="M4 16 16 5l12 11M7 14v13h18V14M13 27v-8h6v8"/></svg><span></span></button>
+ <button id="toDig"><svg viewBox="0 0 32 32"><path d="M7 27 20 11M10 6c8-1 14 5 15 15"/></svg><span></span></button>
+ <button id="bookb"><svg viewBox="0 0 32 32"><path d="M6 5h16a4 4 0 0 1 4 4v18H10a4 4 0 0 1-4-4z"/><path d="M6 23a4 4 0 0 1 4-4h16M12 10h8M12 14h6"/></svg><span></span><u hidden></u></button>
+</nav>
+</div>
+<div id="veil" hidden><section id="card" role="dialog" aria-modal="true"></section></div>
+<section id="sheet" hidden></section>
+<div id="load"></div>
+</main>
+<script src="js/base.js"></script>
+<script src="js/reliefs.js"></script>
+<script src="js/worlds.js"></script>
+<script src="js/idol.js"></script>
+<script src="js/art.js"></script>
+<script src="js/figures.js"></script>
+<script src="js/text.js"></script>
+<script src="js/econ.js"></script>
+<script src="js/props.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+<script>if(/\.github\.io$|^localhost$/.test(location.hostname)&&"serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>
